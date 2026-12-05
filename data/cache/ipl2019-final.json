@@ -1,1 +1,62 @@
-{}
+{
+  "v3|ipl2019-final|188|switch-on|en|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "MS Dhoni walks out!",
+    "body": "Your captain is at the crease. CSK need 77 off 57. The chase is on right now.",
+    "whyNow": "MS Dhoni has just walked in to bat"
+  },
+  "v3|ipl2019-final|221|switch-on|en|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "Shane Watson firing now",
+    "body": "Shane Watson is set on 54 and hitting hard. CSK need 43 off 25. Let us take this home.",
+    "whyNow": "CSK win chance swung 24 points"
+  },
+  "v3|ipl2019-final|231|switch-on|en|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "25 off 15, game on",
+    "body": "CSK need 25 off 15. Shane Watson is still out there on 68 off 52, and this partnership is flying.",
+    "whyNow": "Win chance swung 20 pts in the last 6 balls"
+  },
+  "v3|ipl2019-final|221|switch-on|hinglish|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "Shane Watson set hai",
+    "body": "Shane Watson 54 pe khel rahe hain aur CSK ko 43 chahiye 25 balls mein. Faisla yahin se hoga!",
+    "whyNow": "CSK win chance ab 34%"
+  },
+  "v3|ipl2019-final|146|switch-on|en|Mumbai Indians|JJ Bumrah|close-finish,collapse,player-moments|medium": {
+    "title": "Jasprit Bumrah into the attack",
+    "body": "Jasprit Bumrah is ready to strike. MI must defend 117 off the last 96. Time to turn the tide.",
+    "whyNow": "Jasprit Bumrah comes on to bowl"
+  },
+  "v3|ipl2019-final|146|switch-on|hinglish|Mumbai Indians|JJ Bumrah|close-finish,collapse,player-moments|medium": {
+    "title": "Jasprit Bumrah into the attack!",
+    "body": "MI ko bas 117 runs bachane hain 96 balls mein. Tumhara star bowler aa gaya hai match palatne!",
+    "whyNow": "Jasprit Bumrah bowling karne aa gaye hain"
+  },
+  "v3|ipl2019-final|193|switch-on|hinglish|Mumbai Indians|JJ Bumrah|close-finish,collapse,player-moments|medium": {
+    "title": "Ambati Rayudu out! 😮",
+    "body": "Ambati Rayudu is gone and the pressure is right on them. MI ko bas 76 runs bachane hain 52 balls mein.",
+    "whyNow": "Win chance swung 17 pts in the last 6 balls"
+  },
+  "v3|ipl2019-final|221|switch-on|hinglish|Mumbai Indians|JJ Bumrah|close-finish,collapse,player-moments|medium": {
+    "title": "Shane Watson set hai!",
+    "body": "Shane Watson 54 pe khel rahe hain aur MI ko bas 43 runs bachane hain 25 balls mein.",
+    "whyNow": "Win chance swung 24 pts in the last 6 balls"
+  },
+  "v3|ipl2019-final|231|switch-on|hinglish|Mumbai Indians|JJ Bumrah|close-finish,collapse,player-moments|medium": {
+    "title": "Shane Watson 68 pe set",
+    "body": "Shane Watson 68 pe set hai aur crease pe tikay hue hain. MI ko bas 25 runs bachane hain 15 balls mein.",
+    "whyNow": "CSK ke paas 25 runs chahiye 15 balls mein"
+  },
+  "v3|ipl2019-final|240|switch-on|en|-||close-finish,hat-trick|low": {
+    "title": "Last over, 9 needed!",
+    "body": "CSK need 9 off 6. Shane Watson is still out there on 76 and Jasprit Bumrah has the ball.",
+    "whyNow": "Last over of the final, 9 runs to win"
+  },
+  "v3|ipl2019-final|231|switch-on|hinglish|-||close-finish,hat-trick|low": {
+    "title": "25 off 15, game on",
+    "body": "CSK ko 25 chahiye 15 balls mein. Shane Watson 68 pe set hai aur pressure poora MI pe hai.",
+    "whyNow": "Match ka rukh badal raha hai"
+  },
+  "v3|ipl2019-final|240|switch-on|hinglish|-||close-finish,hat-trick|low": {
+    "title": "Aakhri over, 9 runs",
+    "body": "CSK ko 9 chahiye 6 balls mein. Shane Watson 76 pe crease pe khade hain aur Jasprit Bumrah over daal rahe hain.",
+    "whyNow": "Last over aur 9 runs ka game"
+  }
+}

@@ -20,7 +20,7 @@ What they want is one signal: *"now it's worth it."*
 
 | Screen | What you see |
 | --- | --- |
-| **1. Onboarding** | Type *"When should I disturb you?"* in your own words (English or Hinglish). Claude turns it into editable chips: team, players, what to be pinged for, how often, language. Pick a demo match. |
+| **1. Onboarding** | Type *"When should I disturb you?"* in your own words (English or Hinglish). Gemini turns it into editable chips: team, players, what to be pinged for, how often, language. Pick a demo match. |
 | **2. Live demo** | A real match replayed as if live. A phone lock screen with a moving clock; pings slide in as notifications, and otherwise *"Switch On is watching for you · quiet"*. Tension graph (calm blue → hot red) with your threshold and ping markers, compact scorecard, play/pause, 1x/10x/50x, restart, and a toggle that shows a **normal score app flooding a second phone**. Tap any ping for **"Why now"**, the tension engine's reasons. |
 | **3. Recap** | *"Normal app: 23 alerts. Switch On: 4 pings. You watched 44 min instead of 3h 26m, and still caught every turning point."* The biggest win-chance swings are checked against when you were actually watching, so the claim is computed, not asserted. |
 
@@ -36,12 +36,12 @@ flowchart TD
     A[Cricsheet ball-by-ball JSON<br/>real match, replayed as live] --> B[lib/cricsheet.ts<br/>flat Ball list: legal balls, extras, wickets]
     B --> C[lib/state.ts<br/>MatchState after every ball:<br/>score, RRR, batters, bowler, partnership,<br/>wickets in last 18, runs in last 6]
     C --> D[lib/tension.ts · Tension Engine<br/>deterministic + explainable<br/>win prob · closeness · stage · momentum · triggers]
-    P[Fan types wishes in plain language] --> AI1[/api/parse-prefs<br/>Claude Sonnet 5.5 → zod-validated prefs/]
+    P[Fan types wishes in plain language] --> AI1[/api/parse-prefs<br/>Gemini Flash-Lite → zod-validated prefs/]
     AI1 -->|no key / error| R[keyword rules → same chips]
     AI1 --> E
     R --> E
     D --> E[lib/decider.ts<br/>personal score = tension × relevance<br/>threshold + rising + 12-ball cooldown + max 4]
-    E --> F[/api/write-alert<br/>cache → Claude Haiku 5.5 → template/]
+    E --> F[/api/write-alert<br/>cache → Gemini Flash-Lite → template/]
     F --> G[UI: phone mock, tension graph,<br/>normal-app comparison, recap]
     D --> N[Normal score app simulator<br/>every wicket, 50/100, 15+ over, innings break]
     N --> G
@@ -81,11 +81,11 @@ Run `npm run timeline` to print the over-by-over score, win chance, tension and 
 
 | Where | Model | Input → output | Guard rails |
 | --- | --- | --- | --- |
-| `POST /api/parse-prefs` | `claude-sonnet-5-5` (effort `low`) | Fan's free text → `{ favouriteTeam, favouritePlayers[], modes[], sensitivity, language }` | Structured output (`output_config.format` from a zod schema), then a stricter **zod** validation. On no key, error, refusal or invalid output it falls back to a keyword parser, and the UI shows editable chips either way. |
-| `POST /api/write-alert` | `claude-haiku-5-5` (effort `low`) | Compact JSON for the moment (score, need, balls left, batters, bowler, win chance, triggers, reasons, fan's team/players, language) → `{ title ≤ 6 words, body ≤ 22 words, whyNow ≤ 15 words }` | Structured output + **zod** word limits. **Grounding check:** every number in the alert must appear in the input, otherwise it's rejected. The facts are recomputed on the server from the real data; the client only says *which* ping it wants. |
-| `scripts/precompute.ts` | `claude-haiku-5-5` | Replays both matches for the 3 preset fans in English and Hinglish and saves validated alerts to `data/cache/*.json` | Only validated, grounded alerts are saved. |
+| `POST /api/parse-prefs` | `gemini-flash-lite-latest` (or `GEMINI_MODEL`) | Fan's free text → `{ favouriteTeam, favouritePlayers[], modes[], sensitivity, language }` | Structured JSON output (`responseJsonSchema` generated from the zod schema), then a stricter **zod** validation. On no key, error, refusal or invalid output it falls back to a keyword parser, and the UI shows editable chips either way. |
+| `POST /api/write-alert` | `gemini-flash-lite-latest` (or `GEMINI_MODEL`) | Compact JSON for the moment (score, need, balls left, batters, bowler, win chance, triggers, reasons, fan's team/players, language) → `{ title ≤ 6 words, body ≤ 22 words, whyNow ≤ 15 words }` | Structured output + **zod** word limits. **Grounding check:** every number in the alert must appear in the input, otherwise it's rejected. The facts are recomputed on the server from the real data; the client only says *which* ping it wants. |
+| `scripts/precompute.ts` | `gemini-flash-lite-latest` | Replays both matches for the 3 preset fans in English and Hinglish and saves validated alerts to `data/cache/*.json` | Only validated, grounded alerts are saved. |
 
-Order at runtime: **cache hit → live Claude call → template**. Templates (`lib/alerts.ts`) are deterministic EN/Hinglish copy built from the same input, so **the deployed demo works fully with no API key**. The "Why now" sheet says which path wrote each ping. Prompts live in [`lib/prompts.ts`](lib/prompts.ts).
+Order at runtime: **cache hit → live Gemini call → template**. Templates (`lib/alerts.ts`) are deterministic EN/Hinglish copy built from the same input, so **the deployed demo works fully with no API key**. The "Why now" sheet says which path wrote each ping. Prompts live in [`lib/prompts.ts`](lib/prompts.ts).
 
 AI tools used to build it: Claude (product thinking), Claude Code (implementation).
 
@@ -102,7 +102,7 @@ npm run build
 Optional, for live AI and to fill the alert cache:
 
 ```bash
-cp .env.example .env.local      # add ANTHROPIC_API_KEY=...
+cp .env.example .env.local      # add GEMINI_API_KEY=... (free key from Google AI Studio)
 npm run precompute              # writes data/cache/*.json (commit them)
 ```
 
@@ -113,7 +113,7 @@ npx vercel           # first time: log in, accept defaults (Next.js is auto-dete
 npx vercel --prod
 ```
 
-Optionally set `ANTHROPIC_API_KEY` in the Vercel project's environment variables. Without it, the app uses the committed cache and templates.
+Optionally set `GEMINI_API_KEY` in the Vercel project's environment variables. Without it, the app uses the committed cache and templates.
 
 ## Project layout
 

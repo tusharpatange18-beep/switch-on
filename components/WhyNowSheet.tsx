@@ -15,8 +15,8 @@ const TRIGGER_LABEL: Record<string, string> = {
 };
 
 const SOURCE_LABEL: Record<Alert["source"], string> = {
-  ai: "Written live by Claude Haiku",
-  cache: "Written by Claude Haiku (precomputed)",
+  ai: "Written live by Gemini",
+  cache: "Written by Gemini (precomputed)",
   template: "Template copy (no AI key)",
 };
 

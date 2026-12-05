@@ -32,7 +32,15 @@ export async function resolveAlert(matchId: string, ballIdx: number, kind: Ping[
 
   const cached = lookupCache(matchId, alertCacheKey(matchId, ballIdx, kind, run.prefs));
   if (cached) return cached;
-  const ai = await writeAlertAI(input);
+  // what this fan was already told earlier in the match (saved copy, else the template), so the AI doesn't repeat itself
+  const earlier = run.decision.pings
+    .filter((p) => p.ballIdx < ballIdx)
+    .map(
+      (p) =>
+        lookupCache(matchId, alertCacheKey(matchId, p.ballIdx, p.kind, run.prefs)) ??
+        templateAlert(buildAlertInput(dm.match.info, dm.states[p.ballIdx], run.tensions[p.ballIdx], p, run.prefs)),
+    );
+  const ai = await writeAlertAI(input, earlier);
   if (ai) return { ...ai, source: "ai" };
   return templateAlert(input);
 }

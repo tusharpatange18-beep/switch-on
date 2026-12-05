@@ -4,7 +4,7 @@
  */
 import type { Mode, Prefs } from "./types";
 import { DEFAULT_PREFS } from "./profiles";
-import { FIRST_NAMES, displayName } from "./players";
+import { findPlayersInText } from "./players";
 
 const TEAMS: [RegExp, string][] = [
   [/\b(csk|chennai|super kings|yellove)\b/i, "Chennai Super Kings"],
@@ -19,33 +19,27 @@ const TEAMS: [RegExp, string][] = [
 
 const HINGLISH = /\b(yaar|batao|bata|jab|mein|karna|karo|hai|hain|nahi|kam|bhai|agar|mujhe|sirf|aaye|aayega|wala|ho)\b/i;
 
-export function parsePrefsRules(text: string, squad: string[]): Prefs {
-  const t = text.toLowerCase();
-  const prefs: Prefs = { ...DEFAULT_PREFS, favouritePlayers: [], modes: [] };
-
-  // the first team mentioned is the favourite
+/** Favourite team = the first team mentioned. */
+export function findTeamInText(text: string): string | null {
+  let best: string | null = null;
   let firstAt = Infinity;
   for (const [re, team] of TEAMS) {
     const m = re.exec(text);
     if (m && m.index < firstAt) {
       firstAt = m.index;
-      prefs.favouriteTeam = team;
+      best = team;
     }
   }
+  return best;
+}
 
-  const words = t.match(/[a-z]+/g) ?? [];
-  const players = new Set<string>();
-  for (const w of words) {
-    if (w.length < 3) continue;
-    const alias = FIRST_NAMES[w];
-    if (alias) {
-      players.add(displayName(alias));
-      continue;
-    }
-    const hit = squad.find((p) => p.toLowerCase().split(" ").at(-1) === w);
-    if (hit) players.add(displayName(hit));
-  }
-  prefs.favouritePlayers = [...players].slice(0, 5);
+export function parsePrefsRules(text: string, squad: string[], teamsOf: Record<string, string[]> = {}): Prefs {
+  const t = text.toLowerCase();
+  const prefs: Prefs = { ...DEFAULT_PREFS, favouritePlayers: [], modes: [] };
+
+  prefs.favouriteTeam = findTeamInText(text);
+  // players come back as Cricsheet names; ambiguous mentions are returned separately by findPlayersInText
+  prefs.favouritePlayers = findPlayersInText(text, squad, teamsOf, prefs.favouriteTeam).players.slice(0, 5);
 
   const modes = new Set<Mode>();
   if (/close|tight|last over|thriller|finish|nail|final over|edge/.test(t)) modes.add("close-finish");

@@ -5,6 +5,7 @@ import type { Alert, MatchInfo, MatchState, NormalAlert, Ping } from "@/lib/type
 import type { TurningPoint } from "@/lib/recap";
 import { clockLabel, durationLabel } from "@/lib/recap";
 import { shortName } from "@/lib/teams";
+import { displayName } from "@/lib/players";
 import { BellIcon, CheckIcon, PowerIcon, RestartIcon, XIcon } from "./Icons";
 
 interface Props {
@@ -24,13 +25,20 @@ interface Props {
 export default function Recap({ info, states, clock, pings, alerts, normal, watchedSec, turning, onReplay, onEdit, onPing }: Props) {
   const switchOns = pings.filter((p) => p.kind === "switch-on").length;
   const totalSec = clock[clock.length - 1];
-  const caught = turning.filter((t) => t.caught).length;
+  const caught = turning.filter((t) => t.status === "caught").length;
+  const missed = turning.filter((t) => t.status === "missed").length;
+  const relaxed = pings.some((p) => p.kind === "relax");
 
+  // Only a swing above the fan's threshold that we failed to ping counts against us; deliberate skips don't.
   let headline: string;
   if (switchOns === 0) headline = "Switch On stayed silent. Nothing in this match was worth your time.";
+  else if (missed > 0) headline = `and caught ${caught} of the ${caught + missed} swings that mattered to you.`;
+  else if (relaxed) headline = "Switch On told you to relax once the match was decided.";
   else if (turning.length > 0 && caught === turning.length) headline = "and still caught every turning point.";
   else if (turning.length === 0) headline = "and nothing that mattered happened while you were away.";
-  else headline = `and caught ${caught} of the ${turning.length} biggest swings.`;
+  else headline = "and caught every swing that crossed your threshold.";
+  // the relax headline is its own sentence
+  const joiner = missed === 0 && relaxed ? ". " : ", ";
 
   return (
     <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mx-auto w-full max-w-3xl">
@@ -61,7 +69,8 @@ export default function Recap({ info, states, clock, pings, alerts, normal, watc
       <p className="mt-6 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
         {switchOns > 0 ? (
           <>
-            You watched <span className="text-accent">{durationLabel(watchedSec)}</span> instead of {durationLabel(totalSec)},{" "}
+            You watched <span className="text-accent">{durationLabel(watchedSec)}</span> instead of {durationLabel(totalSec)}
+            {joiner}
             <span className="text-ink/90">{headline}</span>
           </>
         ) : (
@@ -111,10 +120,22 @@ export default function Recap({ info, states, clock, pings, alerts, normal, watc
             {turning.map((t) => {
               const s = states[t.ballIdx];
               const wk = s.lastBall.wickets[0];
+              const label =
+                t.status === "caught"
+                  ? "You saw it"
+                  : t.status === "missed"
+                    ? "Missed"
+                    : t.skipReason === "decided"
+                      ? "Skipped: match was already decided"
+                      : "Skipped: not tense enough for you";
               return (
                 <li key={t.ballIdx} className="flex items-center gap-3 rounded-2xl border border-line p-3 text-sm">
-                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${t.caught ? "bg-accent/20 text-accent" : "bg-white/5 text-muted"}`}>
-                    {t.caught ? <CheckIcon /> : <XIcon />}
+                  <span
+                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${
+                      t.status === "caught" ? "bg-accent/20 text-accent" : t.status === "missed" ? "bg-hot/15 text-hot" : "bg-white/5 text-muted"
+                    }`}
+                  >
+                    {t.status === "caught" ? <CheckIcon /> : t.status === "missed" ? <XIcon /> : <span aria-hidden>–</span>}
                   </span>
                   <span className="flex-1">
                     <span className="font-medium">
@@ -122,10 +143,12 @@ export default function Recap({ info, states, clock, pings, alerts, normal, watc
                     </span>
                     <span className="text-muted">
                       {" "}
-                      · win chance swung {Math.round(t.swing * 100)} pts in 6 balls{wk ? ` · ${wk.playerOut} ${wk.kind}` : ""}
+                      · win chance swung {Math.round(t.swing * 100)} pts in 6 balls{wk ? ` · ${displayName(wk.playerOut)} ${wk.kind}` : ""}
                     </span>
                   </span>
-                  <span className={`text-xs ${t.caught ? "text-accent" : "text-muted"}`}>{t.caught ? "You saw it" : "Missed"}</span>
+                  <span className={`max-w-[9rem] text-right text-xs ${t.status === "caught" ? "text-accent" : t.status === "missed" ? "text-hot" : "text-muted"}`}>
+                    {label}
+                  </span>
                 </li>
               );
             })}

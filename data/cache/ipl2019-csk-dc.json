@@ -1,1 +1,22 @@
-{}
+{
+  "v3|ipl2019-csk-dc|83|switch-on|en|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "MS Dhoni walks out!",
+    "body": "MS Dhoni walks out to bat alongside Suresh Raina. CSK are 87/2 after 13.3 overs. Time to tune in.",
+    "whyNow": "MS Dhoni is at the crease"
+  },
+  "v3|ipl2019-csk-dc|199|relax|en|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "CSK on top, cruise mode",
+    "body": "No stress left here. CSK must defend 95 off the last 45. Jagadeesha Suchith and Amit Mishra are at the crease.",
+    "whyNow": "CSK win chance is 99 percent"
+  },
+  "v3|ipl2019-csk-dc|83|switch-on|hinglish|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "MS Dhoni crease pe! 🔥",
+    "body": "Tera favorite player aa gaya hai crease pe. CSK 87/2 after 13.3 overs aur CSK ka win chance 24% hai.",
+    "whyNow": "MS Dhoni crease pe aa chuke hain"
+  },
+  "v3|ipl2019-csk-dc|199|relax|hinglish|Chennai Super Kings|MS Dhoni|close-finish,player-moments,team-in-trouble|low": {
+    "title": "Match khatam hone ko hai",
+    "body": "CSK ko bas 95 runs bachane hain 45 balls mein. Harbhajan Singh ki bowling chal rahi hai aur DC 85/8 pe hai.",
+    "whyNow": "CSK ka win chance 99 percent"
+  }
+}

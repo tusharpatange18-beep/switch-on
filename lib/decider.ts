@@ -4,6 +4,7 @@
  */
 import type { MatchState, Mode, NormalAlert, Ping, Prefs, TensionResult, Trigger, TriggerType } from "./types";
 import { shortName } from "./teams";
+import { displayName as dn } from "./players";
 
 export const THRESHOLD: Record<Prefs["sensitivity"], number> = { low: 72, medium: 62, high: 52 };
 export const COOLDOWN_BALLS = 12;
@@ -13,6 +14,9 @@ export const MAX_TENSION_PINGS = 2;
 /** "Match is dead": closeness below this for RELAX_AFTER consecutive deliveries after a ping. */
 export const DEAD_CLOSENESS = 0.15;
 export const RELAX_AFTER = 6;
+
+/** Match-situation triggers that may headline a tension-driven ping even if the fan didn't ask for them. */
+const SITUATION: ReadonlySet<TriggerType> = new Set<TriggerType>(["LAST_OVER", "CLOSE_FINISH", "HAT_TRICK_BALL", "COLLAPSE"]);
 
 export const PRIORITY: Record<TriggerType | "TENSION", number> = {
   LAST_OVER: 6,
@@ -36,7 +40,12 @@ export function isWanted(t: Trigger, s: MatchState, prefs: Prefs): boolean {
         (has("team-in-trouble") && (prefs.favouriteTeam === s.battingTeam || prefs.favouriteTeam === s.bowlingTeam))
       );
     case "MILESTONE":
-      return has("milestones") || (!!t.player && prefs.favouritePlayers.includes(t.player));
+      // a fan who picked players only hears about THEIR players' milestones;
+      // a fan with no players and "50s & 100s" on hears about anyone's
+      if (prefs.favouritePlayers.length > 0) {
+        return !!t.player && prefs.favouritePlayers.includes(t.player) && (has("milestones") || has("player-moments"));
+      }
+      return has("milestones");
     case "HAT_TRICK_BALL":
       return has("hat-trick");
     case "COLLAPSE":
@@ -117,7 +126,9 @@ export function decide(states: MatchState[], tensions: TensionResult[], prefs: P
     const rising = i > 0 && personal[i] > personal[i - 1];
     const overThreshold = personal[i] >= threshold && rising && tensionPings < MAX_TENSION_PINGS;
     // wanted triggers fire directly; otherwise the personal score must cross the threshold while rising
-    const top: Trigger | null = wanted[0] ?? (overThreshold ? [...fresh].sort((a, b) => PRIORITY[b.type] - PRIORITY[a.type])[0] ?? null : null);
+    // a tension-driven ping is never "about" a player the fan didn't pick (no "Watson nearing 50" for an MI fan)
+    const situational = fresh.filter((tr) => SITUATION.has(tr.type)).sort((a, b) => PRIORITY[b.type] - PRIORITY[a.type]);
+    const top: Trigger | null = wanted[0] ?? (overThreshold ? (situational[0] ?? null) : null);
     const shouldPing = wanted.length > 0 || overThreshold;
     const priority = top ? PRIORITY[top.type] : PRIORITY.TENSION;
     const cooled = !last || s.ballIdx - last.idx >= COOLDOWN_BALLS || priority > last.priority;
@@ -174,14 +185,14 @@ export function normalAppAlerts(states: MatchState[], outcomeText: string): Norm
     const base = { ballIdx: s.ballIdx, overs: s.overs, innings: s.innings };
     overRuns += b.runsTotal;
     for (const w of b.wickets) {
-      out.push({ ...base, kind: "wicket", text: `WICKET! ${w.playerOut} ${w.kind}. ${bat} ${s.score}/${s.wickets} (${s.overs})` });
+      out.push({ ...base, kind: "wicket", text: `WICKET! ${dn(w.playerOut)} ${w.kind}. ${bat} ${s.score}/${s.wickets} (${s.overs})` });
     }
     // milestone: the striker crossed 50 or 100 on this ball
     const striker = [...s.batters, ...s.dismissed].find((x) => x.name === b.batter);
     if (striker && b.runsBatter > 0) {
       const before = striker.runs - b.runsBatter;
-      if (before < 50 && striker.runs >= 50) out.push({ ...base, kind: "fifty", text: `FIFTY for ${b.batter}! ${striker.runs} off ${striker.balls}` });
-      if (before < 100 && striker.runs >= 100) out.push({ ...base, kind: "hundred", text: `HUNDRED for ${b.batter}! ${striker.runs} off ${striker.balls}` });
+      if (before < 50 && striker.runs >= 50) out.push({ ...base, kind: "fifty", text: `FIFTY for ${dn(b.batter)}! ${striker.runs} off ${striker.balls}` });
+      if (before < 100 && striker.runs >= 100) out.push({ ...base, kind: "hundred", text: `HUNDRED for ${dn(b.batter)}! ${striker.runs} off ${striker.balls}` });
     }
     if (s.isOverEnd) {
       if (overRuns >= 15 && !s.isMatchEnd) out.push({ ...base, kind: "big-over", text: `${overRuns} runs off the over! ${bat} ${s.score}/${s.wickets} (${s.overs})` });

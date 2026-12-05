@@ -50,7 +50,8 @@ describe("grounding guard", () => {
 
 describe("resolveAlert without an API key", () => {
   it("falls back to a template", async () => {
-    delete process.env.ANTHROPIC_API_KEY;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GOOGLE_API_KEY;
     const dm = getDemoMatch("ipl2019-final")!;
     const prefs = PROFILES[0].prefs;
     const run = runMatch(dm.match, dm.states, prefs);
@@ -69,7 +70,7 @@ describe("rule-based preference parser", () => {
     const p = parsePrefsRules("only ping me if CSK are in trouble or Dhoni comes out to bat, I'm in office so not too often", squad);
     expect(PrefsSchema.safeParse(p).success).toBe(true);
     expect(p.favouriteTeam).toBe("Chennai Super Kings");
-    expect(p.favouritePlayers).toEqual(["Dhoni"]);
+    expect(p.favouritePlayers).toEqual(["MS Dhoni"]); // Cricsheet name; shown as "MS Dhoni" in the UI
     expect(p.modes).toEqual(expect.arrayContaining(["team-in-trouble", "player-moments"]));
     expect(p.sensitivity).toBe("low");
     expect(p.language).toBe("en");
@@ -77,7 +78,7 @@ describe("rule-based preference parser", () => {
   it("detects Hinglish and first names", () => {
     const p = parsePrefsRules("Mumbai fan yaar, batao jab Rohit ya Bumrah aaye, last over thriller ho toh", squad);
     expect(p.favouriteTeam).toBe("Mumbai Indians");
-    expect(p.favouritePlayers).toEqual(expect.arrayContaining(["Sharma", "Bumrah"]));
+    expect(p.favouritePlayers).toEqual(expect.arrayContaining(["RG Sharma", "JJ Bumrah"]));
     expect(p.modes).toContain("close-finish");
     expect(p.language).toBe("hinglish");
   });

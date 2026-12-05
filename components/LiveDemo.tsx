@@ -45,7 +45,7 @@ export default function LiveDemo({ matchId, prefs, onEdit }: Props) {
   const [openPing, setOpenPing] = useState<Ping | null>(null);
   const [alerts, setAlerts] = useState<Record<string, Alert>>({});
 
-  // Write every ping up front (cache -> Claude -> template on the server; local template if the request fails).
+  // Write every ping up front (cache -> Gemini -> template on the server; local template if the request fails).
   useEffect(() => {
     let cancelled = false;
     for (const p of pings) {
@@ -148,7 +148,8 @@ export default function LiveDemo({ matchId, prefs, onEdit }: Props) {
 
   const ended = idx >= last;
   const watchedSec = watchedSeconds(clock, pings);
-  const turning = useMemo(() => turningPoints(dm.states, run.tensions, pings), [dm.states, run.tensions, pings]);
+  const turning = useMemo(() => turningPoints(dm.states, run.tensions, pings, 3, { personal: run.decision.personal, threshold: run.decision.threshold }),
+    [dm.states, run.tensions, pings, run.decision.personal, run.decision.threshold]);
 
   const prefsSummary = [
     run.prefs.favouriteTeam ? `${shortName(run.prefs.favouriteTeam)} fan` : "Neutral",

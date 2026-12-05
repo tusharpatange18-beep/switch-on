@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import type { Mode, Prefs } from "@/lib/types";
 import { PROFILES } from "@/lib/profiles";
 import { getDemoMatches } from "@/lib/matches";
-import { allPlayers, displayName } from "@/lib/players";
+import { allPlayers, displayName, matchPlayer, playerTeams, type PlayerMatch } from "@/lib/players";
 import { shortName } from "@/lib/teams";
 import { runMatch } from "@/lib/pipeline";
 import { CheckIcon, PowerIcon, SparkIcon, XIcon } from "./Icons";
@@ -34,6 +34,7 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
   const matches = useMemo(() => getDemoMatches(), []);
   const teams = useMemo(() => [...new Set(matches.flatMap((m) => m.match.info.teams))], [matches]);
   const squad = useMemo(() => [...new Set(matches.flatMap((m) => allPlayers(m.match.info.players)))].sort(), [matches]);
+  const teamsOf = useMemo(() => playerTeams(matches.map((m) => m.match.info.players)), [matches]);
   // hero numbers, computed from the real final rather than hard-coded
   const heroStats = useMemo(() => {
     const final = matches[0];
@@ -48,6 +49,7 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
   const [source, setSource] = useState<Source>("preset");
   const [loading, setLoading] = useState(false);
   const [newPlayer, setNewPlayer] = useState("");
+  const [ambiguous, setAmbiguous] = useState<PlayerMatch[]>([]);
 
   async function understand() {
     if (!text.trim()) return;
@@ -58,9 +60,10 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
       });
-      const data = (await res.json()) as { prefs: Prefs; source: Source };
+      const data = (await res.json()) as { prefs: Prefs; source: Source; ambiguous?: PlayerMatch[] };
       setPrefs(data.prefs);
       setSource(data.source);
+      setAmbiguous(data.ambiguous ?? []);
     } catch {
       setSource("default");
     } finally {
@@ -71,9 +74,18 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
   const set = (patch: Partial<Prefs>) => setPrefs({ ...prefs, ...patch });
   const toggleMode = (m: Mode) =>
     set({ modes: prefs.modes.includes(m) ? prefs.modes.filter((x) => x !== m) : [...prefs.modes, m] });
-  const addPlayer = (name: string) => {
-    const n = name.trim();
-    if (!n || prefs.favouritePlayers.some((p) => p.toLowerCase() === n.toLowerCase()) || prefs.favouritePlayers.length >= 5) return;
+  /** Add what the fan typed: resolved to a Cricsheet name, or ask with chips if it could be several players. */
+  const addPlayer = (typed: string) => {
+    const raw = typed.trim();
+    if (!raw) return;
+    const m = matchPlayer(raw, squad, teamsOf, prefs.favouriteTeam);
+    if (!m.player && m.options.length > 1) {
+      setAmbiguous((list) => [...list.filter((x) => x.input !== m.input), m]);
+      setNewPlayer("");
+      return;
+    }
+    const n = m.player ?? raw; // not in the demo squads: keep exactly what was typed
+    if (prefs.favouritePlayers.some((p) => p.toLowerCase() === n.toLowerCase()) || prefs.favouritePlayers.length >= 5) return;
     const modes = prefs.modes.includes("player-moments") ? prefs.modes : [...prefs.modes, "player-moments" as Mode];
     set({ favouritePlayers: [...prefs.favouritePlayers, n], modes });
     setNewPlayer("");
@@ -81,7 +93,7 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
 
   const sourceBadge =
     source === "ai"
-      ? { text: "Understood by Claude", cls: "text-accent" }
+      ? { text: "Understood by Gemini", cls: "text-accent" }
       : source === "rules"
         ? { text: "Understood offline (no AI key) · edit anything", cls: "text-warm" }
         : source === "default"
@@ -139,6 +151,7 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
                 setText(p.text);
                 setPrefs(p.prefs);
                 setSource("preset");
+                setAmbiguous([]);
               }}
               className={`rounded-full border px-3 py-1 text-xs transition ${
                 text === p.text ? "border-accent/60 bg-accent/10 text-ink" : "border-line text-muted hover:text-ink"
@@ -222,6 +235,28 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
               </datalist>
             </form>
           </Field>
+          {ambiguous.map((a) => (
+            <div key={a.input} className="-mt-1 flex flex-wrap items-center gap-2 rounded-2xl border border-warm/40 bg-warm/[0.06] p-2.5 text-sm" role="group" aria-label={`Which ${a.input}?`}>
+              <span className="text-warm">Which &ldquo;{a.input}&rdquo;?</span>
+              {a.options.map((o) => (
+                <Chip
+                  key={o}
+                  onClick={() => {
+                    addPlayer(o);
+                    setAmbiguous((list) => list.filter((x) => x.input !== a.input));
+                  }}
+                >
+                  {displayName(o)}
+                </Chip>
+              ))}
+              <button
+                onClick={() => setAmbiguous((list) => list.filter((x) => x.input !== a.input))}
+                className="ml-auto text-xs text-muted hover:text-ink"
+              >
+                Neither
+              </button>
+            </div>
+          ))}
 
           <Field label="Ping me for">
             {(Object.keys(MODE_LABEL) as Mode[]).map((m) => (
@@ -232,7 +267,8 @@ export default function Onboarding({ prefs, setPrefs, matchId, setMatchId, onSta
             ))}
           </Field>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          {/* wraps onto two rows whenever the card is too narrow for both groups side by side */}
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
             <Field label="How often">
               <Segmented
                 value={prefs.sensitivity}

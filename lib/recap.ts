@@ -56,6 +56,13 @@ export interface TurningPoint {
   /** win-chance swing over the previous 6 deliveries, 0-1 */
   swing: number;
   caught: boolean;
+  /**
+   * caught: the fan was watching. missed: the fan's tension crossed their threshold and we failed to ping.
+   * skipped: Switch On stayed quiet on purpose (below the fan's threshold, or after "you can relax").
+   */
+  status: "caught" | "missed" | "skipped";
+  /** why a skipped swing was skipped: the match was already decided, or it never got tense enough for this fan */
+  skipReason?: "decided" | "quiet";
 }
 
 /** Delivery ranges the fan was watching: from each switch-on ping until a relax message or the end. */
@@ -73,8 +80,21 @@ export function watchingRanges(pings: Ping[], lastIdx: number): [number, number]
   return ranges;
 }
 
-/** The N biggest 6-ball win-chance swings, at least 12 deliveries apart. */
-export function turningPoints(states: MatchState[], tensions: TensionResult[], pings: Ping[], n = 3): TurningPoint[] {
+/** A swing where one team stayed at least this likely to win throughout happened in an already-decided match. */
+export const DECIDED_WIN_PROB = 0.8;
+
+/**
+ * The N biggest 6-ball win-chance swings, at least 12 deliveries apart.
+ * Pass the fan's personal tension and threshold to tell a real miss from a deliberate skip;
+ * without them every swing the fan wasn't watching counts as missed.
+ */
+export function turningPoints(
+  states: MatchState[],
+  tensions: TensionResult[],
+  pings: Ping[],
+  n = 3,
+  fan?: { personal: number[]; threshold: number },
+): TurningPoint[] {
   const wp = tensions.map((t) => t.winProbTeam1);
   const cands = states
     .map((_, i) => ({ i, swing: Math.abs(wp[i] - wp[windowStart(states, i, 6)]) }))
@@ -86,15 +106,23 @@ export function turningPoints(states: MatchState[], tensions: TensionResult[], p
     if (picked.length === n) break;
   }
   const ranges = watchingRanges(pings, states.length - 1);
+  const relaxAt = pings.filter((p) => p.kind === "relax").map((p) => p.ballIdx);
   return picked
     .sort((a, b) => a.i - b.i)
-    .map(({ i, swing }) => ({
-      ballIdx: i,
-      overs: states[i].overs,
-      innings: states[i].innings,
-      swing,
-      caught: ranges.some(([a, b]) => i >= a && i <= b),
-    }));
+    .map(({ i, swing }) => {
+      const caught = ranges.some(([a, b]) => i >= a && i <= b);
+      const base = { ballIdx: i, overs: states[i].overs, innings: states[i].innings, swing, caught };
+      if (caught) return { ...base, status: "caught" as const };
+      if (!fan) return { ...base, status: "missed" as const };
+      const from = windowStart(states, i, 6);
+      const peak = Math.max(...fan.personal.slice(from, i + 1));
+      if (peak >= fan.threshold) return { ...base, status: "missed" as const };
+      // decided = the same team was a clear favourite at both ends of the swing (a last-ball finish is not)
+      const [a, b] = [wp[from], wp[i]];
+      const oneSided = Math.min(a, b) >= DECIDED_WIN_PROB || Math.max(a, b) <= 1 - DECIDED_WIN_PROB;
+      const decided = relaxAt.some((r) => r <= i) || oneSided;
+      return { ...base, status: "skipped" as const, skipReason: decided ? ("decided" as const) : ("quiet" as const) };
+    });
 }
 
 export function watchedSeconds(clock: number[], pings: Ping[]): number {

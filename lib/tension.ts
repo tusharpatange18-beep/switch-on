@@ -6,6 +6,7 @@
  */
 import type { MatchState, TensionResult, Trigger, TriggerType } from "./types";
 import { shortName } from "./teams";
+import { displayName as dn } from "./players";
 
 const clamp = (x: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 const logistic = (z: number) => 1 / (1 + Math.exp(-z));
@@ -140,12 +141,12 @@ export function detectTriggers(s: MatchState, wpTeam1: number, favouritePlayers:
   if (!s.isInningsEnd) {
     for (const b of s.batters) {
       if ((b.runs >= 45 && b.runs <= 49) || (b.runs >= 90 && b.runs <= 99)) {
-        out.push({ type: "MILESTONE", detail: `${b.name} on ${b.runs} (${b.balls})`, player: b.name });
+        out.push({ type: "MILESTONE", detail: `${dn(b.name)} on ${b.runs} (${b.balls})`, player: b.name });
       }
     }
   }
   if (s.hatTrickBowler) {
-    out.push({ type: "HAT_TRICK_BALL", detail: `${s.hatTrickBowler} is on a hat-trick`, player: s.hatTrickBowler });
+    out.push({ type: "HAT_TRICK_BALL", detail: `${dn(s.hatTrickBowler)} is on a hat-trick`, player: s.hatTrickBowler });
   }
   if (s.lastBall.wickets.length > 0 && s.wicketsLast18 >= 3 && s.ballsLeft >= 12 && !s.isInningsEnd) {
     out.push({ type: "COLLAPSE", detail: `${bat} lost ${s.wicketsLast18} wickets in the last 3 overs, ${s.score}/${s.wickets}` });
@@ -153,10 +154,10 @@ export function detectTriggers(s: MatchState, wpTeam1: number, favouritePlayers:
   if (!s.isMatchEnd) {
     // a favourite walking in only matters if there is time left for them to do something
     if (s.incomingBatter && favouritePlayers.includes(s.incomingBatter) && s.ballsLeft >= 12) {
-      out.push({ type: "FAVOURITE_PLAYER_IN", detail: `${s.incomingBatter} walks out to bat`, player: s.incomingBatter });
+      out.push({ type: "FAVOURITE_PLAYER_IN", detail: `${dn(s.incomingBatter)} walks out to bat`, player: s.incomingBatter });
     }
     if (s.incomingBowler && favouritePlayers.includes(s.incomingBowler)) {
-      out.push({ type: "FAVOURITE_PLAYER_IN", detail: `${s.incomingBowler} comes on to bowl`, player: s.incomingBowler });
+      out.push({ type: "FAVOURITE_PLAYER_IN", detail: `${dn(s.incomingBowler)} comes on to bowl`, player: s.incomingBowler });
     }
   }
   return out;
@@ -169,6 +170,7 @@ export function buildReasons(
   momentumDelta: number,
   teams: [string, string],
   recent: MatchState[] = [s],
+  favouriteTeam: string | null = null,
 ): string[] {
   const r: string[] = [];
   const bat = shortName(s.battingTeam);
@@ -180,12 +182,18 @@ export function buildReasons(
     if (p.innings !== s.innings) continue;
     for (const d of p.dismissed) {
       const kind = p.lastBall.wickets.find((w) => w.playerOut === d.name)?.kind;
-      r.push(`${d.name} out (${kind}) for ${d.runs} off ${d.balls}${p === s ? "" : ` at ${p.overs}`}`);
+      r.push(`${dn(d.name)} out (${kind}) for ${d.runs} off ${d.balls}${p === s ? "" : ` at ${p.overs}`}`);
     }
   }
-  r.push(`Win chance: ${shortName(teams[0])} ${pct(wpTeam1)} · ${shortName(teams[1])} ${pct(1 - wpTeam1)}`);
+  // the fan's own team first
+  const order: [string, number][] = [
+    [teams[0], wpTeam1],
+    [teams[1], 1 - wpTeam1],
+  ];
+  if (favouriteTeam === teams[1]) order.reverse();
+  r.push(`Win chance: ${order.map(([team, p]) => `${shortName(team)} ${pct(p)}`).join(" · ")}`);
   if (momentumDelta >= 0.12) r.push(`Win chance swung ${Math.round(momentumDelta * 100)} pts in the last 6 balls`);
-  for (const b of s.batters) if (b.runs >= 30) r.push(`${b.name} set on ${b.runs} (${b.balls})`);
+  for (const b of s.batters) if (b.runs >= 30) r.push(`${dn(b.name)} set on ${b.runs} (${b.balls})`);
   if (s.partnership.runs >= 40) r.push(`${s.partnership.runs}-run stand off ${s.partnership.balls} balls`);
   if (s.wicketsLast18 >= 2) r.push(`${s.wicketsLast18} wickets in the last 3 overs`);
   if (s.runsLast6 >= 15) r.push(`${s.runsLast6} runs off the last 6 balls`);
@@ -201,7 +209,13 @@ export function windowStart(states: MatchState[], i: number, n: number): number 
 }
 
 /** Tension for every state in order (momentum needs the history). */
-export function computeTimeline(states: MatchState[], teams: [string, string], favouritePlayers: string[] = [], ballsPerInnings = 120): TensionResult[] {
+export function computeTimeline(
+  states: MatchState[],
+  teams: [string, string],
+  favouritePlayers: string[] = [],
+  ballsPerInnings = 120,
+  favouriteTeam: string | null = null,
+): TensionResult[] {
   const wps = states.map((s) => winProbTeam1(s, ballsPerInnings));
   return states.map((s, i) => {
     const wp = wps[i];
@@ -221,7 +235,7 @@ export function computeTimeline(states: MatchState[], teams: [string, string], f
     if (s.isMatchEnd) score = Math.min(score, 100 * WEIGHTS.W_STAGE * stage);
     score = Math.round(clamp(score, 0, 100));
 
-    const reasons = buildReasons(s, wp, delta, teams, states.slice(Math.max(0, i - 5), i + 1));
+    const reasons = buildReasons(s, wp, delta, teams, states.slice(Math.max(0, i - 5), i + 1), favouriteTeam);
     for (const t of triggers) if (!reasons.includes(t.detail)) reasons.push(t.detail);
     return { score, winProbTeam1: wp, closeness, stage, momentum, reasons, triggers };
   });

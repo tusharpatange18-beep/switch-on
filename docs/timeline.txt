@@ -51,29 +51,29 @@ inn over  score     MI  win  tension(max)  pings  [1=csk-office, 2=mi-hostel, 3=
 
   ▸ CSK fan at the office (low, threshold 72) → 4 pings vs normal app 23 alerts
      PING   inn 2 10.3  CSK 73/3  personal 49  MS Dhoni walks out to bat
-            why: CSK need 77 off 57 balls (RRR 8.11) | AT Rayudu out (caught) for 1 off 4 | Win chance: MI 31% · CSK 69% | SR Watson set on 35 (32)
+            why: CSK need 77 off 57 balls (RRR 8.11) | Ambati Rayudu out (caught) for 1 off 4 | Win chance: CSK 69% · MI 31% | Shane Watson set on 35 (32)
      PING   inn 2 12.5  CSK 82/4  personal 74  tension crossed threshold
-            why: CSK need 68 off 43 balls (RRR 9.49) | MS Dhoni out (run out) for 2 off 8 at 12.4 | Win chance: MI 58% · CSK 42% | SR Watson set on 41 (38)
+            why: CSK need 68 off 43 balls (RRR 9.49) | MS Dhoni out (run out) for 2 off 8 at 12.4 | Win chance: CSK 42% · MI 58% | Shane Watson set on 41 (38)
      PING   inn 2 15.5  CSK 107/4  personal 91  tension crossed threshold
-            why: CSK need 43 off 25 balls (RRR 10.32) | Win chance: MI 66% · CSK 34% | Win chance swung 24 pts in the last 6 balls | SR Watson set on 54 (45)
+            why: CSK need 43 off 25 balls (RRR 10.32) | Win chance: CSK 34% · MI 66% | Win chance swung 24 pts in the last 6 balls | Shane Watson set on 54 (45)
      PING   inn 2 17.3  CSK 125/4  personal 100  CSK need 25 off 15, win chance 43%
-            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | SR Watson set on 68 (52)
+            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: CSK 43% · MI 57% | Win chance swung 20 pts in the last 6 balls | Shane Watson set on 68 (52)
 
   ▸ MI fan in the hostel (medium, threshold 62) → 4 pings vs normal app 23 alerts
-     PING   inn 2  4.0  CSK 33/1  personal 31  JJ Bumrah comes on to bowl
-            why: CSK need 117 off 96 balls (RRR 7.31) | F du Plessis out (stumped) for 26 off 13 | Win chance: MI 19% · CSK 81% | JJ Bumrah comes on to bowl
+     PING   inn 2  4.0  CSK 33/1  personal 31  Jasprit Bumrah comes on to bowl
+            why: CSK need 117 off 96 balls (RRR 7.31) | Faf du Plessis out (stumped) for 26 off 13 | Win chance: MI 19% · CSK 81% | Jasprit Bumrah comes on to bowl
      PING   inn 2 11.2  CSK 74/3  personal 64  tension crossed threshold
-            why: CSK need 76 off 52 balls (RRR 8.77) | AT Rayudu out (caught) for 1 off 4 at 10.3 | Win chance: MI 45% · CSK 55% | Win chance swung 17 pts in the last 6 balls
+            why: CSK need 76 off 52 balls (RRR 8.77) | Ambati Rayudu out (caught) for 1 off 4 at 10.3 | Win chance: MI 45% · CSK 55% | Win chance swung 17 pts in the last 6 balls
      PING   inn 2 15.5  CSK 107/4  personal 74  tension crossed threshold
-            why: CSK need 43 off 25 balls (RRR 10.32) | Win chance: MI 66% · CSK 34% | Win chance swung 24 pts in the last 6 balls | SR Watson set on 54 (45)
+            why: CSK need 43 off 25 balls (RRR 10.32) | Win chance: MI 66% · CSK 34% | Win chance swung 24 pts in the last 6 balls | Shane Watson set on 54 (45)
      PING   inn 2 17.3  CSK 125/4  personal 100  CSK need 25 off 15, win chance 43%
-            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | SR Watson set on 68 (52)
+            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | Shane Watson set on 68 (52)
 
   ▸ Neutral, thrillers only (low, threshold 72) → 2 pings vs normal app 23 alerts
      PING   inn 2 17.3  CSK 125/4  personal 100  CSK need 25 off 15, win chance 43%
-            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | SR Watson set on 68 (52)
+            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | Shane Watson set on 68 (52)
      PING   inn 2 19.0  CSK 141/5  personal 100  Last over: 9 needed off 6
-            why: CSK need 9 off 6 balls (RRR 9.00) | DJ Bravo out (caught) for 15 off 15 at 18.2 | Win chance: MI 46% · CSK 54% | SR Watson set on 76 (56)
+            why: CSK need 9 off 6 balls (RRR 9.00) | Dwayne Bravo out (caught) for 15 off 15 at 18.2 | Win chance: MI 46% · CSK 54% | Shane Watson set on 76 (56)
 
 ================================================================================================
 IPL 2019 · CSK vs DC  ·  MA Chidambaram Stadium  ·  CSK won by 80 runs
@@ -122,14 +122,14 @@ inn over  score     CSK win  tension(max)  pings  [1=csk-office, 2=mi-hostel, 3=
 
   ▸ CSK fan at the office (low, threshold 72) → 1 pings vs normal app 20 alerts
      PING   inn 1 13.3  CSK 87/2  personal 18  MS Dhoni walks out to bat
-            why: F du Plessis out (caught) for 39 off 41 | Win chance: CSK 24% · DC 76% | SK Raina set on 44 (31) | MS Dhoni walks out to bat
+            why: Faf du Plessis out (caught) for 39 off 41 | Win chance: CSK 24% · DC 76% | Suresh Raina set on 44 (31) | MS Dhoni walks out to bat
      RELAX  inn 2 12.3  DC 85/8  personal 21  tension crossed threshold
-            why: DC need 95 off 45 balls (RRR 12.67) | SS Iyer out (stumped) for 44 off 31 at 12.0 | CH Morris out (stumped) for 0 off 1 at 11.4 | Win chance: CSK 99% · DC 1%
+            why: DC need 95 off 45 balls (RRR 12.67) | Shreyas Iyer out (stumped) for 44 off 31 at 12.0 | Chris Morris out (stumped) for 0 off 1 at 11.4 | Win chance: CSK 99% · DC 1%
 
   ▸ MI fan in the hostel (medium, threshold 62) → 1 pings vs normal app 20 alerts
      PING   inn 2  7.4  DC 66/4  personal 58  DC lost 3 wickets in the last 3 overs, 66/4
-            why: DC need 114 off 74 balls (RRR 9.24) | CA Ingram out (lbw) for 1 off 5 | Win chance: CSK 66% · DC 34% | Win chance swung 13 pts in the last 6 balls
+            why: DC need 114 off 74 balls (RRR 9.24) | Colin Ingram out (lbw) for 1 off 5 | Win chance: CSK 66% · DC 34% | Win chance swung 13 pts in the last 6 balls
      RELAX  inn 2 12.3  DC 85/8  personal 20  tension crossed threshold
-            why: DC need 95 off 45 balls (RRR 12.67) | SS Iyer out (stumped) for 44 off 31 at 12.0 | CH Morris out (stumped) for 0 off 1 at 11.4 | Win chance: CSK 99% · DC 1%
+            why: DC need 95 off 45 balls (RRR 12.67) | Shreyas Iyer out (stumped) for 44 off 31 at 12.0 | Chris Morris out (stumped) for 0 off 1 at 11.4 | Win chance: CSK 99% · DC 1%
 
   ▸ Neutral, thrillers only (low, threshold 72) → 0 pings vs normal app 20 alerts
