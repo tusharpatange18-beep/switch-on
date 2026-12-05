@@ -1,0 +1,135 @@
+
+================================================================================================
+IPL 2019 Final · MI vs CSK  ·  Rajiv Gandhi International Stadium, Uppal  ·  MI won by 1 run
+================================================================================================
+inn over  score     MI  win  tension(max)  pings  [1=csk-office, 2=mi-hostel, 3=neutral-thrillers]
+1    1.0  2/0        43%   11 ( 11) ██··················  
+1    2.0  10/0       44%    9 ( 12) ██··················  
+1    3.0  30/0       60%   16 ( 20) ███·················  
+1    4.0  37/0       60%   10 ( 16) ██··················  
+1    5.0  45/1       61%   11 ( 14) ██··················  
+1    6.0  45/2       51%   20 ( 20) ████················  
+1    7.0  50/2       47%   16 ( 20) ███·················  
+1    8.0  53/2       41%   18 ( 18) ████················  
+1    9.0  58/2       36%   16 ( 17) ███·················  
+1   10.0  70/2       41%   16 ( 19) ███·················  
+1   11.0  80/2       44%   19 ( 19) ████················  
+1   12.0  85/3       39%   20 ( 21) ████················  
+1   13.0  90/4       34%   19 ( 20) ████················  
+1   14.0  94/4       27%   19 ( 23) ████················  
+1   15.0  102/5      26%   15 ( 17) ███·················  
+1   16.0  110/5      24%   15 ( 20) ███·················  
+1   17.0  120/5      25%   16 ( 17) ███·················  
+1   18.0  136/5      34%   27 ( 27) █████···············  
+1   19.0  140/7      26%   23 ( 32) █████···············  
+1   20.0  149/8      24%   18 ( 27) ████················  
+2    1.0  7/0        26%   22 ( 23) ████················  
+2    2.0  12/0       29%   24 ( 25) █████···············  
+2    3.0  19/0       29%   23 ( 33) █████···············  
+2    4.0  33/1       19%   27 ( 33) █████···············  #2:FAVOURITE_PLAYER_IN(31)
+2    5.0  38/1       21%   22 ( 28) ████················  
+2    6.0  53/1       12%   25 ( 25) █████···············  
+2    7.0  57/1       15%   20 ( 23) ████················  
+2    8.0  60/1       20%   27 ( 27) █████···············  
+2    9.0  70/1       16%   24 ( 27) █████···············  
+2   10.0  72/2       25%   36 ( 36) ███████·············  
+2   10.3  73/3       31%   43 ( 43) █████████···········  #1:FAVOURITE_PLAYER_IN(49)  ·ball
+2   11.0  73/3       40%   55 ( 55) ███████████·········  
+2   11.2  74/3       45%   61 ( 61) ████████████········  #2:TENSION(64)  ·ball
+2   12.0  79/3       46%   53 ( 66) ███████████·········  
+2   12.5  82/4       58%   57 ( 57) ███████████·········  #1:TENSION(74)  ·ball
+2   13.0  82/4       62%   57 ( 57) ███████████·········  
+2   14.0  85/4       78%   47 ( 58) █████████···········  
+2   15.0  88/4       90%   34 ( 44) ███████·············  
+2   15.5  107/4      66%   70 ( 70) ██████████████······  #1:TENSION(91) #2:TENSION(74)  ·ball
+2   16.0  108/4      68%   67 ( 70) █████████████·······  
+2   17.0  112/4      86%   47 ( 56) █████████···········  
+2   17.3  125/4      57%   91 ( 91) ██████████████████··  #1:CLOSE_FINISH(100) #2:CLOSE_FINISH(100) #3:CLOSE_FINISH(100)  ·ball
+2   18.0  132/4      45%  100 (100) ████████████████████  
+2   19.0  141/5      46%   84 (100) █████████████████···  #3:LAST_OVER(100)
+2   20.0  148/7     100%   15 ( 90) ███·················  
+
+  ▸ CSK fan at the office (low, threshold 72) → 4 pings vs normal app 23 alerts
+     PING   inn 2 10.3  CSK 73/3  personal 49  MS Dhoni walks out to bat
+            why: CSK need 77 off 57 balls (RRR 8.11) | AT Rayudu out (caught) for 1 off 4 | Win chance: MI 31% · CSK 69% | SR Watson set on 35 (32)
+     PING   inn 2 12.5  CSK 82/4  personal 74  tension crossed threshold
+            why: CSK need 68 off 43 balls (RRR 9.49) | MS Dhoni out (run out) for 2 off 8 at 12.4 | Win chance: MI 58% · CSK 42% | SR Watson set on 41 (38)
+     PING   inn 2 15.5  CSK 107/4  personal 91  tension crossed threshold
+            why: CSK need 43 off 25 balls (RRR 10.32) | Win chance: MI 66% · CSK 34% | Win chance swung 24 pts in the last 6 balls | SR Watson set on 54 (45)
+     PING   inn 2 17.3  CSK 125/4  personal 100  CSK need 25 off 15, win chance 43%
+            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | SR Watson set on 68 (52)
+
+  ▸ MI fan in the hostel (medium, threshold 62) → 4 pings vs normal app 23 alerts
+     PING   inn 2  4.0  CSK 33/1  personal 31  JJ Bumrah comes on to bowl
+            why: CSK need 117 off 96 balls (RRR 7.31) | F du Plessis out (stumped) for 26 off 13 | Win chance: MI 19% · CSK 81% | JJ Bumrah comes on to bowl
+     PING   inn 2 11.2  CSK 74/3  personal 64  tension crossed threshold
+            why: CSK need 76 off 52 balls (RRR 8.77) | AT Rayudu out (caught) for 1 off 4 at 10.3 | Win chance: MI 45% · CSK 55% | Win chance swung 17 pts in the last 6 balls
+     PING   inn 2 15.5  CSK 107/4  personal 74  tension crossed threshold
+            why: CSK need 43 off 25 balls (RRR 10.32) | Win chance: MI 66% · CSK 34% | Win chance swung 24 pts in the last 6 balls | SR Watson set on 54 (45)
+     PING   inn 2 17.3  CSK 125/4  personal 100  CSK need 25 off 15, win chance 43%
+            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | SR Watson set on 68 (52)
+
+  ▸ Neutral, thrillers only (low, threshold 72) → 2 pings vs normal app 23 alerts
+     PING   inn 2 17.3  CSK 125/4  personal 100  CSK need 25 off 15, win chance 43%
+            why: CSK need 25 off 15 balls (RRR 10.00) | Win chance: MI 57% · CSK 43% | Win chance swung 20 pts in the last 6 balls | SR Watson set on 68 (52)
+     PING   inn 2 19.0  CSK 141/5  personal 100  Last over: 9 needed off 6
+            why: CSK need 9 off 6 balls (RRR 9.00) | DJ Bravo out (caught) for 15 off 15 at 18.2 | Win chance: MI 46% · CSK 54% | SR Watson set on 76 (56)
+
+================================================================================================
+IPL 2019 · CSK vs DC  ·  MA Chidambaram Stadium  ·  CSK won by 80 runs
+================================================================================================
+inn over  score     CSK win  tension(max)  pings  [1=csk-office, 2=mi-hostel, 3=neutral-thrillers]
+1    1.0  1/0        41%   11 ( 11) ██··················  
+1    2.0  2/0        34%   12 ( 12) ██··················  
+1    3.0  3/0        27%   11 ( 12) ██··················  
+1    4.0  7/1        24%    9 ( 11) ██··················  
+1    5.0  17/1       26%   10 ( 10) ██··················  
+1    6.0  27/1       28%   10 ( 12) ██··················  
+1    7.0  36/1       29%   11 ( 16) ██··················  
+1    8.0  41/1       26%   12 ( 12) ██··················  
+1    9.0  50/1       27%   11 ( 13) ██··················  
+1   10.0  53/1       21%   14 ( 14) ███·················  
+1   11.0  61/1       20%   10 ( 14) ██··················  
+1   12.0  69/1       20%   11 ( 12) ██··················  
+1   13.0  81/1       23%   14 ( 17) ███·················  
+1   13.3  87/2       24%   13 ( 18) ███·················  #1:FAVOURITE_PLAYER_IN(18)  ·ball
+1   14.0  88/2       20%   17 ( 18) ███·················  
+1   15.0  102/3      26%   18 ( 22) ████················  
+1   16.0  116/3      32%   22 ( 22) ████················  
+1   17.0  126/3      33%   19 ( 23) ████················  
+1   18.0  140/3      40%   28 ( 28) ██████··············  
+1   19.0  158/4      54%   34 ( 37) ███████·············  
+1   20.0  179/4      73%   36 ( 36) ███████·············  
+2    1.0  8/1        79%   19 ( 23) ████················  
+2    2.0  12/1       79%   18 ( 23) ████················  
+2    3.0  21/1       77%   21 ( 23) ████················  
+2    4.0  34/1       69%   32 ( 35) ██████··············  
+2    5.0  49/1       56%   46 ( 46) █████████···········  
+2    6.0  59/2       51%   42 ( 42) ████████············  
+2    7.0  65/3       54%   40 ( 45) ████████············  
+2    7.4  66/4       66%   53 ( 53) ███████████·········  #2:COLLAPSE(58)  ·ball
+2    8.0  67/4       67%   42 ( 53) ████████············  
+2    9.0  75/4       68%   32 ( 38) ██████··············  
+2   10.0  80/4       75%   34 ( 38) ███████·············  
+2   11.0  83/6       89%   32 ( 32) ██████··············  
+2   12.0  85/8       99%   31 ( 40) ██████··············  
+2   12.3  85/8      100%   20 ( 20) ████················  #1 RELAX:TENSION(21) #2 RELAX:TENSION(20)  ·ball
+2   13.0  86/8      100%   11 ( 20) ██··················  
+2   14.0  89/8      100%   12 ( 12) ██··················  
+2   15.0  92/8      100%   13 ( 13) ███·················  
+2   16.0  99/9      100%   13 ( 13) ███·················  
+2   16.2  99/10     100%   13 ( 13) ███·················  
+
+  ▸ CSK fan at the office (low, threshold 72) → 1 pings vs normal app 20 alerts
+     PING   inn 1 13.3  CSK 87/2  personal 18  MS Dhoni walks out to bat
+            why: F du Plessis out (caught) for 39 off 41 | Win chance: CSK 24% · DC 76% | SK Raina set on 44 (31) | MS Dhoni walks out to bat
+     RELAX  inn 2 12.3  DC 85/8  personal 21  tension crossed threshold
+            why: DC need 95 off 45 balls (RRR 12.67) | SS Iyer out (stumped) for 44 off 31 at 12.0 | CH Morris out (stumped) for 0 off 1 at 11.4 | Win chance: CSK 99% · DC 1%
+
+  ▸ MI fan in the hostel (medium, threshold 62) → 1 pings vs normal app 20 alerts
+     PING   inn 2  7.4  DC 66/4  personal 58  DC lost 3 wickets in the last 3 overs, 66/4
+            why: DC need 114 off 74 balls (RRR 9.24) | CA Ingram out (lbw) for 1 off 5 | Win chance: CSK 66% · DC 34% | Win chance swung 13 pts in the last 6 balls
+     RELAX  inn 2 12.3  DC 85/8  personal 20  tension crossed threshold
+            why: DC need 95 off 45 balls (RRR 12.67) | SS Iyer out (stumped) for 44 off 31 at 12.0 | CH Morris out (stumped) for 0 off 1 at 11.4 | Win chance: CSK 99% · DC 1%
+
+  ▸ Neutral, thrillers only (low, threshold 72) → 0 pings vs normal app 20 alerts
